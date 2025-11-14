@@ -1,0 +1,23 @@
+---
+hosts: all
+  become: true
+  pre_tasks:
+
+  - name: Set the MOTD Message
+  copy:
+    content: "Ansible Managed by {{ ansible_user_id }}"
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: '0644'
+
+hosts: all
+  become: true
+  roles:
+    - nagios
+
+hosts: all
+  become: true
+  roles:
+    - prometheus
+

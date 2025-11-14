@@ -1,0 +1,41 @@
+---
+name: Install Nagios (Ubuntu)
+  apt:
+    name:
+      - nagios4
+    state: present
+    update_cache: yes
+  when: ansible_distribution == "Ubuntu"
+
+name: Enable EPEL repo (CentOS/RHEL)
+  yum:
+    name: epel-release
+    state: present
+  when: ansible_distribution == "CentOS"
+
+name: install nagios core and essential plugins (CENTOS/RHEL)
+  yum:
+    name:
+      - nagios
+      - nagios-plugins-disk
+      - nagios-plugins-http
+      - nagios-plugins-load
+      - nagios-plugins-ping
+      - nagios-plugins-procs
+      - nagios-plugins-users
+    state: present
+  when: ansible_distribution == "CentOS"
+
+name: Ensure Nagios service is started and enabled (UBUNTU)
+  service:
+    name: nagios4
+    state: started
+    enabled: true
+  when: ansible_distribution == "Ubuntu"
+
+name: ensure nagios service is started and enabled (CENTOS/RHEL)
+  service:
+    name: nagios
+    state: started
+    enabled: true
+  when: ansible_distribution == "CentOS"
